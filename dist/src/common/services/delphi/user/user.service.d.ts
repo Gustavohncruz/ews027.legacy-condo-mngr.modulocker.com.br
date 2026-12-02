@@ -1,0 +1,32 @@
+import { MlMcm } from "src/common/models/delphi/MlMcm/MlMcm.entity";
+import { ListAndCountService } from "src/components/list-and-count/list-and-count.service";
+import { DataSource, Repository } from "typeorm";
+import { MlEnderecoModel } from "src/common/models/delphi/MlEndereco/MlEndereco.entity";
+import { MlInstall } from "src/common/models/delphi/Condo/condo.entity";
+import { MlOwner } from "src/common/models/delphi/MlOwner/MlOwner.entity";
+import { MlOwnerMlTipoComplemento } from "src/common/models/delphi/MlOwnerMlTipoComplemento/MlOwnerMlTipoComplemento.entity";
+import { MlTemplateBoxDetail } from "src/common/models/delphi/MlTemplateBoxDetail/MlTemplateBoxDetail.entity";
+import { MlUsuario } from "src/common/models/delphi/MlUsuario/MlUsuario.entity";
+import { UsuarioInsertDTO } from "src/common/controllers/user/types/usuario.dto";
+import { UsuarioUpdateDTO } from "src/common/controllers/user/types/usuarioUpdate.dto";
+import { UsuarioRetornoInterface } from "src/components/ec010.types.modulocker.com.br/ews027/delphi/user/usuario-retorno.interface";
+import { ResidentCreateReqInterface } from "src/components/ec010.types.modulocker.com.br/ews034/resident/resident-create-req.interface";
+import { ResidentUpdateReqInterface } from "src/components/ec010.types.modulocker.com.br/ews034/resident/resident-update-req.interface";
+export declare class UserService extends ListAndCountService<MlUsuario> {
+    private readonly mlUsuarioRepo;
+    private readonly mlMcmRepo;
+    private readonly mlInstallRepo;
+    private readonly mlOwnerRepo;
+    private readonly mlEnderecoRepo;
+    private readonly mlOwnerMlTipoComplementoRepo;
+    private readonly mlTemplateBoxDetailRepo;
+    private dataSource;
+    protected entityClass: any;
+    constructor(mlUsuarioRepo: Repository<MlUsuario>, mlMcmRepo: Repository<MlMcm>, mlInstallRepo: Repository<MlInstall>, mlOwnerRepo: Repository<MlOwner>, mlEnderecoRepo: Repository<MlEnderecoModel>, mlOwnerMlTipoComplementoRepo: Repository<MlOwnerMlTipoComplemento>, mlTemplateBoxDetailRepo: Repository<MlTemplateBoxDetail>, dataSource: DataSource);
+    insertUserCondo(dto: UsuarioInsertDTO): Promise<UsuarioRetornoInterface>;
+    private ensureUserAddress;
+    updateUserCondo(dto: UsuarioUpdateDTO): Promise<UsuarioRetornoInterface>;
+    findByUuidUsuario(uuidUsuario: string): Promise<ResidentCreateReqInterface>;
+    findByUuidUsuario(uuidUsuario: string, asUpdate: true): Promise<ResidentUpdateReqInterface>;
+    importUser(uuidInstall: string): Promise<any>;
+}

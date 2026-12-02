@@ -1,0 +1,78 @@
+{{- if .Values.migration }}
+{{- if .Values.migration.enabled }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Values.name }}-migration
+  namespace: {{ .Values.namespace | default "default" }}
+  labels:
+    app: {{ .Values.name }}
+    environment: {{ .Values.environment }}
+  annotations:
+    # O ArgoCD roda este Job antes de sincronizar o Deployment: se a migration
+    # falhar, o sync para e os pods antigos continuam servindo.
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: {{ .Values.migration.activeDeadlineSeconds | default 1800 }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.name }}-migration
+        environment: {{ .Values.environment }}
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migration
+          {{- if .Values.deployment.tag }}
+          image: {{ printf "%s:%s" .Values.deployment.image .Values.deployment.tag }}
+          {{- else }}
+          image: {{ .Values.deployment.image }}
+          {{- end }}
+          imagePullPolicy: Always
+          command:
+            - node
+            - node_modules/typeorm/cli.js
+            - migration:run
+            - "-d"
+            - {{ .Values.migration.dataSource | default "dist/migration/sqlserver/typeorm.runtime.config.js" | quote }}
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          envFrom:
+          {{- range $configMap := .Values.configMaps }}
+            - configMapRef:
+                name: {{ $configMap }}
+          {{- end }}
+          {{- range $secret := .Values.secrets }}
+            - secretRef:
+                name: {{ $secret }}
+          {{- end }}
+          env:
+            - name: ENVIRONMENT
+              value: {{ .Values.environment }}
+          {{- if .Values.migration.credentialsSecret }}
+            # Credencial exclusiva do Job: o usuario da aplicacao nao tem DDL na
+            # base do legado, e e o Job que cria as tabelas nossas nela.
+            - name: DATABASE_USER_LEGACY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.migration.credentialsSecret }}
+                  key: DATABASE_USER_LEGACY
+            - name: DATABASE_PASSWORD_LEGACY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.migration.credentialsSecret }}
+                  key: DATABASE_PASSWORD_LEGACY
+          {{- end }}
+          {{- range $key, $value := .Values.envs }}
+            - name: {{ $key }}
+              value: {{ $value | quote }}
+          {{- end }}
+{{- end }}
+{{- end }}

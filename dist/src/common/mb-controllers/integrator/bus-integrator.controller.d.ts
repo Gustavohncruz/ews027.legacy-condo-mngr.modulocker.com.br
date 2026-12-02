@@ -1,0 +1,33 @@
+import { MessageBusResponse } from "src/components/ec016.message.bus.modulocker.com.br/message-bus-response.interface";
+import { IUserInsertPayload } from "src/components/ec010.types.modulocker.com.br/ews027/delphi/integrator/integrator-user-insert.interface";
+import { IntegratorService } from "src/common/services/delphi/integrator/integrator.service";
+import { ISearchPayload } from "src/components/ec010.types.modulocker.com.br/ews027/delphi/integrator/integrator-mcm-search.interface";
+import { IUserUpdatePayload } from "src/components/ec010.types.modulocker.com.br/ews027/delphi/integrator/integrator-user-update.interface";
+import { IUserSearchPayload } from "src/components/ec010.types.modulocker.com.br/ews027/delphi/integrator/integrator-user-search.interface";
+import { IUserToMcm } from "src/components/ec010.types.modulocker.com.br/ews027/delphi/integrator/integrator-user-add-mcm.interface";
+import { IUpdateUserToMcm } from "src/components/ec010.types.modulocker.com.br/ews027/delphi/integrator/integrator-update-user-mcm.interface";
+import { ITransactionIntegracao, ITransactionIntegracaoOffSet } from "src/components/ec010.types.modulocker.com.br/ews027/delphi/integrator/integrator-search-qtd-transaction.interface";
+import { IIntegracaoTransactionRenew } from "src/components/ec010.types.modulocker.com.br/ews027/delphi/integrator/integrator-transaction-renew.interface";
+import { ITransactionPending } from "src/components/ec010.types.modulocker.com.br/ews027/delphi/integrator/integrator-transaction-pending";
+import { IIntegratorUpdate } from "src/components/ec010.types.modulocker.com.br/ews027/delphi/integrator/integrator-update.interface";
+export declare class BusIntegratorController {
+    private readonly service;
+    constructor(service: IntegratorService);
+    IntegratorUserInsert(data: IUserInsertPayload): Promise<MessageBusResponse>;
+    IntegratorUserUpdate(data: IUserUpdatePayload): Promise<MessageBusResponse>;
+    IntegratorTransactionPending(payload: ITransactionPending): Promise<MessageBusResponse>;
+    IntegratorTransactionDelete(payload: ITransactionPending): Promise<MessageBusResponse>;
+    IntegratorUpdate(payload: IIntegratorUpdate[]): Promise<MessageBusResponse>;
+    IntegratorUserQTD(payload: ISearchPayload): Promise<MessageBusResponse>;
+    IntegratorUserSearch(payload: IUserSearchPayload): Promise<MessageBusResponse>;
+    IntegratorUserDelete(uuid: string): Promise<MessageBusResponse>;
+    IntegratorDelete(uuid: string): Promise<MessageBusResponse>;
+    IntegratorAddUserToMCM(payload: IUserToMcm): Promise<MessageBusResponse>;
+    IntegratorUpdateUserToMCM(payload: IUpdateUserToMcm): Promise<MessageBusResponse>;
+    IntegratorMCMSearch(payload: ISearchPayload): Promise<MessageBusResponse>;
+    IntegratorGetStatus(uuidMcm: string): Promise<MessageBusResponse>;
+    IntegratorUserToMcmDelete(uuid: string): Promise<MessageBusResponse>;
+    IntegratorTransactionQTD(payload: ITransactionIntegracao): Promise<MessageBusResponse>;
+    IntegratorTransactions(payload: ITransactionIntegracaoOffSet): Promise<MessageBusResponse>;
+    IntegratorTransactionRenew(payload: IIntegracaoTransactionRenew): Promise<MessageBusResponse>;
+}

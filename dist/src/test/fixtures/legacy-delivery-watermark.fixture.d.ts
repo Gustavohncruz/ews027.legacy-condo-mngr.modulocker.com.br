@@ -1,0 +1,14 @@
+import { DataSource } from 'typeorm';
+export declare const CONDO_R9_UUID = "44444444-4444-4444-8444-444444444444";
+export declare const CONDO_R9_ID = 401;
+export declare const MCM_R9 = "MCM-R9-01";
+export declare const RESIDENT_R9_ID = 4001;
+export declare const TRANSACAO_ANTIGA_STATUS_RECENTE = 800001;
+export declare const TRANSACAO_RECENTE = 800002;
+export declare const TRANSACAO_ANTIGA_PARADA = 800003;
+export declare const R9_DTSTTRANSACAO: Date;
+export declare const R9_DHTRANSACAO: Date;
+export declare const R9_ENTREGADOR = 7;
+export declare const R9_DELIVERY_MODE = 1;
+export declare const R9_OBS = "CAIXA GRANDE - PORTARIA";
+export declare function seedDeliveryWatermark(dataSource: DataSource): Promise<void>;

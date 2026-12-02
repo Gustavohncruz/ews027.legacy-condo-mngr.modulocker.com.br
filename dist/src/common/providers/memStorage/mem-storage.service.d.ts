@@ -1,0 +1,31 @@
+import Redis from 'ioredis';
+export declare class MemStorageService {
+    private readonly redis;
+    constructor(redis: Redis);
+    store(key: string, value: any, seconds?: number): Promise<void>;
+    get<T = any>(key: string): Promise<T | null>;
+    remove(key: string): Promise<boolean>;
+    exists(key: string): Promise<boolean>;
+    expire(key: string, seconds: number): Promise<boolean>;
+    ttl(key: string): Promise<number>;
+    rename(oldKey: string, newKey: string): Promise<void>;
+    scanByPattern(pattern: string): Promise<any[]>;
+    hset(key: string, field: string, value: any): Promise<void>;
+    hget<T = any>(key: string, field: string): Promise<T | null>;
+    hmset(key: string, obj: Record<string, any>): Promise<void>;
+    hgetall<T = any>(key: string): Promise<Record<string, T>>;
+    lpush(key: string, ...values: any[]): Promise<void>;
+    rpush(key: string, ...values: any[]): Promise<void>;
+    lrange<T = any>(key: string, start?: number, end?: number): Promise<T[]>;
+    lpop<T = any>(key: string): Promise<T | null>;
+    rpop<T = any>(key: string): Promise<T | null>;
+    llen(key: string): Promise<number>;
+    sadd(key: string, ...values: string[]): Promise<void>;
+    srem(key: string, ...values: string[]): Promise<void>;
+    smembers(key: string): Promise<string[]>;
+    sismember(key: string, value: string): Promise<boolean>;
+    flushAll(): Promise<void>;
+    ping(): Promise<string>;
+    info(): Promise<string>;
+    scanKeys(pattern: string): Promise<string[]>;
+}

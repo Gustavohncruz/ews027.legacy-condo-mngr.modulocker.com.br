@@ -1,0 +1,20 @@
+/**
+ * Chaves string dos formatters de mensagem WhatsApp expostas ao frontend.
+ * Espelha o enum numérico WhatsAppMessageFormatter do ews003 (notify),
+ * porém serializado pela key (não pelo valor numérico).
+ */
+export enum WppMessageFormatterKey {
+    DELIVERY_AVAILABLE = 'DELIVERY_AVAILABLE',
+    DELIVERY_COLLECTED = 'DELIVERY_COLLECTED',
+    DELIVERY_CANCELED = 'DELIVERY_CANCELED',
+    DELIVERY_DOOR_LEFT_OPEN = 'DELIVERY_DOOR_LEFT_OPEN',
+    MAINTENENCE_ACCESS = 'MAINTENENCE_ACCESS',
+    CONDO_ADMIN_INVITE = 'CONDO_ADMIN_INVITE',
+    PSW_RECOVERY = 'PSW_RECOVERY',
+    SS_DOOR_OPEN = 'SS_DOOR_OPEN',
+    SS_COLLECTED = 'SS_COLLECTED',
+    SS_RENTAL_RECEIPT = 'SS_RENTAL_RECEIPT',
+    VS_MANAGER_INVITE = 'VS_MANAGER_INVITE',
+    DEV_TECHNICIAN_QRCODE = 'DEV_TECHNICIAN_QRCODE',
+    DELIVERY_PICKUP_EXTENDED = 'DELIVERY_PICKUP_EXTENDED',
+}

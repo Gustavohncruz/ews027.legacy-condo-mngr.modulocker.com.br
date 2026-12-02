@@ -1,0 +1,31 @@
+import { LegacyModulockerInterface } from "src/components/ec010.types.modulocker.com.br/legacy-modulocker/legacy-modulocker.interface";
+import { MlEnderecoModel } from "../MlEndereco/MlEndereco.entity";
+import { MlInstall } from "../Condo/condo.entity";
+export declare class MlMcm implements LegacyModulockerInterface {
+    idMcm: number;
+    snMcm: string;
+    installationDate: Date;
+    activationDate: Date;
+    uninstallationDate: Date;
+    uid: string;
+    seed: string;
+    descriptionMcm: string;
+    observation: string;
+    connectionId: string;
+    latitude: number;
+    longitude: number;
+    ipAddress: string;
+    stateMcm: number;
+    enableOfflinePickup: number;
+    validityMinutes: number;
+    uuidMcm: string;
+    automaticApproval: number;
+    isUpgraded: number;
+    labelMcm: string;
+    isBrokerModulocker: number;
+    communicationTechnology: number;
+    tabletVersion: string;
+    wheelchairBlockFlag: number;
+    condo: MlInstall;
+    endereco: MlEnderecoModel;
+}

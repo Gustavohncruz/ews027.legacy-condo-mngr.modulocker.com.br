@@ -1,0 +1,16 @@
+import { DataSource } from 'typeorm';
+export declare const CONDO_A_UUID = "61616161-0000-4000-8000-000000000001";
+export declare const CONDO_B_UUID = "62626262-0000-4000-8000-000000000002";
+export declare const MCM_A_ID = 601;
+export declare const MCM_B_ID = 602;
+export declare const MCM_A_UUID = "71717171-0000-4000-8000-000000000601";
+export declare const MCM_B_UUID = "72727272-0000-4000-8000-000000000602";
+export declare const RESIDENT_A_ID = 6001;
+export declare const RESIDENT_A_UUID = "81818181-0000-4000-8000-000000006001";
+export declare const RESIDENT_A_APTO_UUID = "91919191-0000-4000-8000-000000000001";
+export declare const RESIDENT_B_ID = 6002;
+export declare const RESIDENT_B_UUID = "82828282-0000-4000-8000-000000006002";
+export declare const RESIDENT_B_APTO_UUID = "92929292-0000-4000-8000-000000000002";
+export declare const TIPO_APTO = 61;
+export declare function createDispatchTables(dataSource: DataSource): Promise<void>;
+export declare function seedCondoAdminUsers(dataSource: DataSource): Promise<void>;

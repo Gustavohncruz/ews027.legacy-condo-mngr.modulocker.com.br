@@ -1,0 +1,29 @@
+{
+  "name": "@dextro/mssql-filter",
+  "version": "0.1.0",
+  "description": "Filtro e busca declarativos para SQL Server, com o contrato de requisição do ec025",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "jest --config jest.config.ts",
+    "test:cov": "jest --config jest.config.ts --coverage",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "@types/node": "^22.0.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.0"
+  },
+  "publishConfig": {
+    "registry": "https://npm.dextrotecnologia.com.br"
+  },
+  "license": "UNLICENSED"
+}

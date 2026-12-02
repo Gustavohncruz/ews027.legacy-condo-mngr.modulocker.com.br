@@ -1,0 +1,15 @@
+import { DataSource } from 'typeorm';
+export declare const INSTALL_APP_ONLY_UUID = "22222222-2222-4222-8222-222222222222";
+export declare const INSTALL_OUTRO_UUID = "33333333-3333-4333-8333-333333333333";
+export declare const INSTALL_APP_ONLY_ID = 101;
+export declare const INSTALL_OUTRO_ID = 102;
+export declare const MCM_APP_ONLY_ATIVO = "MCM-APPONLY-01";
+export declare const MCM_APP_ONLY_INATIVO = "MCM-APPONLY-02";
+export declare const MCM_OUTRO_INSTALL = "MCM-OUTRO-01";
+export declare function seedAppOnlyCondos(dataSource: DataSource): Promise<void>;
+export declare const USER_POR_ENDERECO_ID = 9001;
+export declare const USER_POR_GRUPO_ID = 9002;
+export declare const USER_DOIS_INSTALLS_ID = 9003;
+export declare const USER_OUTRO_INSTALL_ID = 9004;
+export declare const USER_SEM_VINCULO_ID = 9005;
+export declare function seedAppOnlyUsers(dataSource: DataSource): Promise<void>;

@@ -1,0 +1,38 @@
+import { DataSource } from "typeorm";
+import { QueryFormaterInterface } from "src/components/ec010.types.modulocker.com.br/condo-admin/query-result.interface";
+import { LegacyCondoListRequestInterface } from "src/components/ec010.types.modulocker.com.br/ews027/legacy-import/legacy-condo-list-item.interface";
+import { LegacyCondoSnapshotInterface } from "src/components/ec010.types.modulocker.com.br/ews027/legacy-import/legacy-condo-snapshot.interface";
+import { LegacyDeliveryPageInterface, LegacyDeliveryPageRequestInterface } from "src/components/ec010.types.modulocker.com.br/ews027/legacy-import/legacy-delivery-page.interface";
+import { LegacyCondoSnapshotAssembler } from "./assemblers/legacy-condo-snapshot.assembler";
+import { LegacyDeliveryPageAssembler } from "./assemblers/legacy-delivery-page.assembler";
+import { LegacySettingsAssembler } from "./assemblers/legacy-settings.assembler";
+export declare class LegacyImportReaderService {
+    private readonly dataSource;
+    private readonly snapshotAssembler;
+    private readonly settingsAssembler;
+    private readonly deliveryPageAssembler;
+    private readonly logger;
+    private static readonly LIST_FILTER_COLUMNS;
+    private static readonly FINISHED_STATUSES;
+    private static readonly LAST_TRANSACTION_CTE;
+    constructor(dataSource: DataSource, snapshotAssembler: LegacyCondoSnapshotAssembler, settingsAssembler: LegacySettingsAssembler, deliveryPageAssembler: LegacyDeliveryPageAssembler);
+    listCondos(request: LegacyCondoListRequestInterface): Promise<QueryFormaterInterface>;
+    buildSnapshot(uuidInstall: string): Promise<LegacyCondoSnapshotInterface>;
+    readDeliveries(request: LegacyDeliveryPageRequestInterface): Promise<LegacyDeliveryPageInterface>;
+    private resolveInstall;
+    private readUnitKinds;
+    private readModulockers;
+    private readUnitValues;
+    private readResidents;
+    private readBusinessModels;
+    private readLogicalUnits;
+    private readOperationalSettings;
+    private readMcmSettings;
+    private readStats;
+    private readTransactionLogs;
+    private locacaoOuterApply;
+    private static transactionScopeCte;
+    private pendingPredicate;
+    private buildListConditions;
+    private findOperator;
+}

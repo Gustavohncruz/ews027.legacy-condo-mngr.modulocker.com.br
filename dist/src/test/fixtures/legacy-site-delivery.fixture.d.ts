@@ -1,0 +1,17 @@
+import { DataSource } from 'typeorm';
+export declare const SITE_CREDENCIAL = "SITE-CRED";
+export declare const SITE_VIZINHO = "SITE-VIZ";
+export declare const INSTALL_CREDENCIAL_ID = 8100;
+export declare const INSTALL_VIZINHO_ID = 8101;
+export declare const MCM_CREDENCIAL_ID = 8200;
+export declare const MCM_VIZINHO_ID = 8201;
+export declare const MORADOR_A = 8301;
+export declare const MORADOR_B = 8302;
+export declare const GUID_MORADOR_A: string;
+export declare const GUID_MORADOR_B: string;
+export declare const SENHA_DA_TRANSACAO_A = "314159";
+export declare const ENTREGA_A_COM_CREDENCIAL = 8401;
+export declare const ENTREGA_B = 8402;
+export declare const ENTREGA_A_FECHADA = 8403;
+export declare const ENTREGA_VIZINHA = 8404;
+export declare function seedSiteDeliveries(dataSource: DataSource): Promise<void>;

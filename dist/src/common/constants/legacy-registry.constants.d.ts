@@ -1,0 +1,30 @@
+export declare const LEGACY_CONTROLLER_BOX_TAG = 255;
+export declare const LEGACY_DELIVERER_OPTIONS: Record<string, string>;
+export declare const LEGACY_SIREN_MODE_OPTIONS: Record<string, string>;
+export declare const LEGACY_REGULAR_DELIVERY_MODE_OPTIONS: Record<string, string>;
+export declare const LEGACY_YES_NO_OPTIONS: Record<string, string>;
+export declare const LEGACY_DELIVERY_SETTING_KEYS: {
+    readonly deliverer: "ENTREGADOR";
+    readonly sirenMode: "SIRENMODE";
+    readonly regularDeliveryMode: "REGULARDELIVERYMODE";
+    readonly viewQrCode: "VIEW QRCODE";
+};
+export declare const LEGACY_NEW_MCM_OPERATIONAL: Record<string, string>;
+export declare const LEGACY_NEW_MCM_DEFAULTS: {
+    readonly connId: "bc:dd:c2:d1:b8:ae";
+    readonly ip: "127.0.0.1";
+    readonly networkTypeId: 0;
+    readonly cahtaValidityMinutes: 1440;
+    readonly automaticApprove: 1;
+    readonly statusId: 0;
+    readonly partnerId: 1;
+    readonly modalityId: 1;
+    readonly contractTypeId: 1;
+    readonly conciergeTypeId: 1;
+    readonly blockHandicap: 0;
+    readonly broker: 1;
+    readonly protobufferId: 0;
+};
+export declare const LEGACY_OWNER_EMPTY_CNPJ = "99999999999999";
+export declare const LEGACY_BLOCK_WHATSAPP_KEY = "BLOCK WHATSAPP";
+export declare const LEGACY_WHATSAPP_ALLOWED_INTEGRATORS: number[];

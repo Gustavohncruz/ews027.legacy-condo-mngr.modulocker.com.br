@@ -1,0 +1,76 @@
+name: ews027-legacy-condo-mngr-api
+system: easytech
+environment: prod
+namespace: default
+appVersion: latest
+
+deployment:
+  image: 012757221688.dkr.ecr.us-east-1.amazonaws.com/ews027.legacy.condo.mngr
+  tag: latest
+  containerPort: 80
+  resources:
+    requests:
+      cpu: 200m
+      memory: 256Mi
+    limits:
+      cpu: 450m
+      memory: 512Mi
+
+service:
+  type: ClusterIP
+
+hpa:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 3
+  targetMemoryUtilizationPercentage: 70
+  targetCPUUtilizationPercentage: 70
+
+configMaps: [
+  database-config,
+  rabbitmq-config,
+  redis-config,
+  common-api-config
+]
+
+secrets: [
+  ews027-database-secret-config,
+  auth-secret-config,
+  redis-secret-config,
+  rabbitmq-secret-config,
+  authz-context-secret-config
+]
+
+# Segredos que a aplicacao sobe sem: a rota que depende deles recusa (401)
+# enquanto o Secret nao existir, em vez de o pod travar em
+# CreateContainerConfigError e o ArgoCD parar o deploy.
+#   ews027-delphi-secret-config: DELPHI_SERVICE_TOKEN (POST /v1/delphi/cahta-ticket)
+optionalSecrets: [
+  ews027-delphi-secret-config
+]
+
+envs:
+  PORT: 80
+  AUTHZ_SERVICE_NAME: ews027
+  LEGACY_KEEPALIVE_URL: http://34.233.169.195:8090/modulockerrest/v1/api/keepalive
+
+  DATABASE_HOST_LEGACY: ml-co-dev.catu4ydxfjgu.us-east-1.rds.amazonaws.com
+  DATABASE_PORT_LEGACY: 1433
+  DATABASE_USER_LEGACY: admin
+  DATABASE_PASSWORD_LEGACY: cQbrgCtuYc7WTrxjjZa3sU8YkbCTHLa7UEazD32QJ4w
+  DATABASE_DIALECT_LEGACY: mssql
+  DATABASE_SYNC_LEGACY: false
+  DATABASE_DB_LEGACY: modulocker_condominios
+
+# O Job de migration roda como PreSync do ArgoCD, antes do Deployment. Ele so
+# cria tabelas nossas (`tbl_9xx`) na base do legado; as tabelas do Delphi nao
+# recebem gatilho, indice, view nem coluna.
+migration:
+  enabled: true
+  activeDeadlineSeconds: 1800
+  # Sem `credentialsSecret`: o Job monta os mesmos secrets da aplicacao por
+  # envFrom, e o `ews027-database-secret-config` ja traz DATABASE_USER_LEGACY e
+  # DATABASE_PASSWORD_LEGACY — que e a credencial com DDL no legado. O molde do
+  # ews005 aponta para um `ewsXXX-migration-secret-config` proprio, e esse
+  # secret nao existe para o ews027: o pod fica em CreateContainerConfigError e
+  # o PreSync trava o deploy inteiro.

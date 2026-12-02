@@ -1,0 +1,1 @@
+//# sourceMappingURL=condo-resident-sync.interface.js.map

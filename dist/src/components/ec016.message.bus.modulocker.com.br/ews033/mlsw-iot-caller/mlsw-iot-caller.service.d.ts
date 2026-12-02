@@ -1,0 +1,32 @@
+import { ClientProxy } from "@nestjs/microservices";
+import { MlswProcedureRequestInterface } from "src/components/ec010.types.modulocker.com.br/mlsw/mlsw-procedure.interface";
+import { MlswStatusReadRequestInterface } from "src/components/ec010.types.modulocker.com.br/mlsw/mlsw-status.interface";
+import { MlswSettingsReadRequestInterface, MlswSettingsWriteRequestInterface } from "src/components/ec010.types.modulocker.com.br/mlsw/mlsw-settings.interface";
+import { MlswShellExecRequestInterface } from "src/components/ec010.types.modulocker.com.br/mlsw/mlsw-shell.interface";
+import { MlswSqlExecRequestInterface } from "src/components/ec010.types.modulocker.com.br/mlsw/mlsw-sql.interface";
+import { MlswArgusControlRequestInterface, MlswArgusInputRequestInterface } from "src/components/ec010.types.modulocker.com.br/mlsw/mlsw-argus.interface";
+import { MlswModulesWriteRequestInterface } from "src/components/ec010.types.modulocker.com.br/mlsw/mlsw-modules.interface";
+import { MlswOtaUpdateRequestInterface } from "src/components/ec010.types.modulocker.com.br/mlsw/mlsw-ota-update.interface";
+import { MlswArgusControlResponse, MlswArgusInputResponse, MlswResetResponse, MlswSettingsReadResponse, MlswSettingsWriteResponse, MlswShellExecResponse, MlswSqlExecResponse, MlswStatusReadResponse, MlswModulesWriteResponse, MlswOtaUpdateResponse } from "./types/mlsw-procedure-response.interface";
+export declare class BusMlswIotCallerService {
+    private readonly client;
+    private readonly logger;
+    private static readonly TIMEOUT_DEFAULT;
+    private static readonly TIMEOUT_SHELL;
+    private static readonly TIMEOUT_RESET;
+    private static readonly TIMEOUT_PRESENCE;
+    constructor(client: ClientProxy);
+    readStatus(data: MlswStatusReadRequestInterface): Promise<MlswStatusReadResponse>;
+    resetApp(data: MlswProcedureRequestInterface): Promise<MlswResetResponse>;
+    resetAndroid(data: MlswProcedureRequestInterface): Promise<MlswResetResponse>;
+    readSettings(data: MlswSettingsReadRequestInterface): Promise<MlswSettingsReadResponse>;
+    writeSettings(data: MlswSettingsWriteRequestInterface): Promise<MlswSettingsWriteResponse>;
+    execShell(data: MlswShellExecRequestInterface): Promise<MlswShellExecResponse>;
+    execSql(data: MlswSqlExecRequestInterface): Promise<MlswSqlExecResponse>;
+    argusControl(data: MlswArgusControlRequestInterface): Promise<MlswArgusControlResponse>;
+    writeModules(data: MlswModulesWriteRequestInterface): Promise<MlswModulesWriteResponse>;
+    notifyOtaUpdate(data: MlswOtaUpdateRequestInterface): Promise<MlswOtaUpdateResponse>;
+    argusInput(data: MlswArgusInputRequestInterface): Promise<MlswArgusInputResponse>;
+    readPresence(serialNumbers: string[]): Promise<Record<string, boolean>>;
+    private call;
+}

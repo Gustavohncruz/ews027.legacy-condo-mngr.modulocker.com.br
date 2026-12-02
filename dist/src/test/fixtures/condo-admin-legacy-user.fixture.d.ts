@@ -1,0 +1,14 @@
+import { DataSource } from 'typeorm';
+export declare const CONDO_C_ID = 63;
+export declare const CONDO_C_UUID = "63636363-0000-4000-8000-000000000003";
+export declare const MCM_C1_ID = 603;
+export declare const MCM_C2_ID = 604;
+export declare const TIPO_TORRE = 63;
+export declare const TIPO_BLOCO = 64;
+export declare const CARLA_ID = 6301;
+export declare const CARLA_PHONE = "5511900006301";
+export declare const DIEGO_ID = 6302;
+export declare const DIEGO_PHONE = "5511900006302";
+export declare const FABIO_ID = 6303;
+export declare const FABIO_PHONE = "5511900006303";
+export declare function seedCondoAdminLegacyUsers(dataSource: DataSource): Promise<void>;

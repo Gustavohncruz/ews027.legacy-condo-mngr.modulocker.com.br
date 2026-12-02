@@ -1,0 +1,38 @@
+import { MlMcm } from "src/common/models/delphi/MlMcm/MlMcm.entity";
+import { ListLegacyModulockerRequestDTO, MLegacyCondoInfo } from "src/components/ec010.types.modulocker.com.br/legacy-modulocker/legacy-modulocker.interface";
+import { FilterData } from "src/components/ec018.query-filter.modulocker.com.br/core/filter-extractor.decorator";
+import { ListAndCountService } from "src/components/list-and-count/list-and-count.service";
+import { QueryFormaterInterface } from "src/components/ec010.types.modulocker.com.br/condo-admin/query-result.interface";
+import { DataSource, Repository } from "typeorm";
+import { MlEnderecoModel } from "src/common/models/delphi/MlEndereco/MlEndereco.entity";
+import { MlInstall } from "src/common/models/delphi/Condo/condo.entity";
+import { MlOwner } from "src/common/models/delphi/MlOwner/MlOwner.entity";
+import { MlOwnerMlTipoComplemento } from "src/common/models/delphi/MlOwnerMlTipoComplemento/MlOwnerMlTipoComplemento.entity";
+import { MlTemplateBoxDetail } from "src/common/models/delphi/MlTemplateBoxDetail/MlTemplateBoxDetail.entity";
+import { ModulockerInsertDTO } from "src/common/controllers/modulocker/types/modulocker-insert.dto";
+import { ModulockerPatchDTO } from "src/common/controllers/modulocker/types/modulocker-update.dto";
+export declare class ModulockerService extends ListAndCountService<MlMcm> {
+    private readonly mlMcmRepo;
+    private readonly mlInstallRepo;
+    private readonly mlOwnerRepo;
+    private readonly mlEnderecoRepo;
+    private readonly mlOwnerMlTipoComplementoRepo;
+    private readonly mlTemplateBoxDetailRepo;
+    private dataSource;
+    protected entityClass: any;
+    private readonly CHAVE;
+    constructor(mlMcmRepo: Repository<MlMcm>, mlInstallRepo: Repository<MlInstall>, mlOwnerRepo: Repository<MlOwner>, mlEnderecoRepo: Repository<MlEnderecoModel>, mlOwnerMlTipoComplementoRepo: Repository<MlOwnerMlTipoComplemento>, mlTemplateBoxDetailRepo: Repository<MlTemplateBoxDetail>, dataSource: DataSource);
+    private validaFilter;
+    list(filter: FilterData): Promise<QueryFormaterInterface>;
+    count(filter: FilterData): Promise<number>;
+    findBySerialNumber(serialNumber: string): Promise<MlMcm>;
+    findByCondoId(condoId: string): Promise<MlMcm[]>;
+    listBySerialNumbers(dto: ListLegacyModulockerRequestDTO): Promise<MlMcm[]>;
+    updateModulockerCondoInfo(data: MLegacyCondoInfo): Promise<MlMcm>;
+    insertModulockerCondoInfo(dto: ModulockerInsertDTO): Promise<any>;
+    patchModulockerCondoInfo(dto: ModulockerPatchDTO): Promise<any>;
+    deleteModulocker(uuidMcm: string): Promise<any>;
+    processKeepAlive(snMcm: string): Promise<string | null>;
+    private getFormattedDate;
+    importModulockerCondo(uuidInstall: string): Promise<any[]>;
+}

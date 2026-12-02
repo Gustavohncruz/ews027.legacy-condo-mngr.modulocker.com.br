@@ -1,0 +1,35 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.AtrioActionsType = void 0;
+var AtrioActionsType;
+(function (AtrioActionsType) {
+    AtrioActionsType[AtrioActionsType["WriteDeviceSettings"] = 16] = "WriteDeviceSettings";
+    AtrioActionsType[AtrioActionsType["ReadDeviceSettings"] = 17] = "ReadDeviceSettings";
+    AtrioActionsType[AtrioActionsType["ExecSql"] = 18] = "ExecSql";
+    AtrioActionsType[AtrioActionsType["DeviceStatus"] = 19] = "DeviceStatus";
+    AtrioActionsType[AtrioActionsType["AppReset"] = 20] = "AppReset";
+    AtrioActionsType[AtrioActionsType["AndroidReset"] = 21] = "AndroidReset";
+    AtrioActionsType[AtrioActionsType["NetworkStats"] = 22] = "NetworkStats";
+    AtrioActionsType[AtrioActionsType["ScheduledReset"] = 23] = "ScheduledReset";
+    AtrioActionsType[AtrioActionsType["UploadDatabase"] = 24] = "UploadDatabase";
+    AtrioActionsType[AtrioActionsType["UpdateAPK"] = 25] = "UpdateAPK";
+    AtrioActionsType[AtrioActionsType["GetPagesTimeoutSettings"] = 32] = "GetPagesTimeoutSettings";
+    AtrioActionsType[AtrioActionsType["SetPagesTimeoutSettings"] = 33] = "SetPagesTimeoutSettings";
+    AtrioActionsType[AtrioActionsType["DownloadDatabase"] = 34] = "DownloadDatabase";
+    AtrioActionsType[AtrioActionsType["LockBoxes"] = 35] = "LockBoxes";
+    AtrioActionsType[AtrioActionsType["UnlockBoxes"] = 36] = "UnlockBoxes";
+    AtrioActionsType[AtrioActionsType["PurgeTransaction"] = 37] = "PurgeTransaction";
+    AtrioActionsType[AtrioActionsType["RestoreTamperedRent"] = 38] = "RestoreTamperedRent";
+    AtrioActionsType[AtrioActionsType["Shell"] = 38] = "Shell";
+    AtrioActionsType[AtrioActionsType["ArgusControl"] = 39] = "ArgusControl";
+    AtrioActionsType[AtrioActionsType["ArgusInput"] = 40] = "ArgusInput";
+    AtrioActionsType[AtrioActionsType["ReadNetworkAdaptersLog"] = 41] = "ReadNetworkAdaptersLog";
+    AtrioActionsType[AtrioActionsType["OpenAndroidSettings"] = 42] = "OpenAndroidSettings";
+    AtrioActionsType[AtrioActionsType["OperationalSettings"] = 80] = "OperationalSettings";
+    AtrioActionsType[AtrioActionsType["PaymentStatus"] = 81] = "PaymentStatus";
+    AtrioActionsType[AtrioActionsType["UpdateRent"] = 82] = "UpdateRent";
+    AtrioActionsType[AtrioActionsType["UpdateBox"] = 83] = "UpdateBox";
+    AtrioActionsType[AtrioActionsType["NormalizeTamperedRent"] = 84] = "NormalizeTamperedRent";
+    AtrioActionsType[AtrioActionsType["InvalidAction"] = 65535] = "InvalidAction";
+})(AtrioActionsType || (exports.AtrioActionsType = AtrioActionsType = {}));
+//# sourceMappingURL=atrio-actions.enum.js.map

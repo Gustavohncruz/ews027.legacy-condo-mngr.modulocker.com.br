@@ -1,0 +1,30 @@
+import { ClientProxy } from "@nestjs/microservices";
+import { MessageBusResponse } from "../../message-bus-response.interface";
+import { IUserInsertPayload } from "src/components/ec010.types.modulocker.com.br/ews027/delphi/integrator/integrator-user-insert.interface";
+import { IUserUpdatePayload } from "src/components/ec010.types.modulocker.com.br/ews027/delphi/integrator/integrator-user-update.interface";
+import { IUserToMcm } from "src/components/ec010.types.modulocker.com.br/ews027/delphi/integrator/integrator-user-add-mcm.interface";
+import { IUpdateUserToMcm } from "src/components/ec010.types.modulocker.com.br/ews027/delphi/integrator/integrator-update-user-mcm.interface";
+import { ITransactionPending } from "src/components/ec010.types.modulocker.com.br/ews027/delphi/integrator/integrator-transaction-pending";
+import { IIntegratorUpdate } from "src/components/ec010.types.modulocker.com.br/ews027/delphi/integrator/integrator-update.interface";
+export declare class Bus027IntegratorService {
+    private readonly client;
+    private readonly logger;
+    constructor(client: ClientProxy);
+    IntegratorUserInsert(data: IUserInsertPayload): Promise<MessageBusResponse>;
+    IntegratorUserUpdate(data: IUserUpdatePayload): Promise<MessageBusResponse>;
+    IntegratorTransactionPending(data: ITransactionPending): Promise<MessageBusResponse>;
+    IntegratorTransactionDelete(data: ITransactionPending): Promise<MessageBusResponse>;
+    IntegratorUpdate(data: IIntegratorUpdate): Promise<MessageBusResponse>;
+    IntegratorUserQTD(typeSearch: number, search: string): Promise<MessageBusResponse>;
+    IntegratorUserSearch(typeSearch: number, search: string, offset: number, qtd: number): Promise<MessageBusResponse>;
+    IntegratorUserDelete(uuid: string): Promise<MessageBusResponse>;
+    IntegratorDelete(uuid: string): Promise<MessageBusResponse>;
+    IntegratorAddUserToMCM(payload: IUserToMcm): Promise<MessageBusResponse>;
+    IntegratorUpdateUserToMCM(payload: IUpdateUserToMcm): Promise<MessageBusResponse>;
+    IntegratorMCMSearch(typeSearch: number, search: string): Promise<MessageBusResponse>;
+    IntegratorGetStatus(uuidMcm: string): Promise<MessageBusResponse>;
+    IntegratorUserToMcmDelete(uuid: string): Promise<MessageBusResponse>;
+    IntegratorTransactionQTD(body: string): Promise<MessageBusResponse>;
+    IntegratorTransactions(body: string, offset: number, limit: number): Promise<MessageBusResponse>;
+    IntegradorTransactionRenew(transaction: string, message: string): Promise<MessageBusResponse>;
+}

@@ -1,0 +1,15 @@
+import { DataSource } from 'typeorm';
+export declare const CONDO_PSW_UUID = "55555555-5555-4555-8555-555555555555";
+export declare const CONDO_PSW_ID = 501;
+export declare const MCM_PSW = "MCM-PSW-01";
+export declare const RESIDENT_PSW_ID = 5001;
+export declare const PSW_CIFRADA_A = "sDa5TX5b7Npa9BatOEhRaw==";
+export declare const PSW_CLARA_A = "424242";
+export declare const PSW_CIFRADA_B = "ydvgeG7WxFABBa4CbuoFdg==";
+export declare const PSW_CLARA_B = "135791";
+export declare const TRANSACAO_COM_PSW = 900001;
+export declare const TRANSACAO_COM_PSW_FINALIZADA = 900002;
+export declare const TRANSACAO_SEM_PSW = 900003;
+export declare const TRANSACAO_PSW_CORROMPIDA = 900004;
+export declare const PSW_CORROMPIDA = "nao-e-base64-valido!!";
+export declare function seedDeliveryPsw(dataSource: DataSource): Promise<void>;
